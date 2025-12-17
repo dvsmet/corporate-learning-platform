@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Панель инструктора - Learning Platform</title>
+	<link rel="stylesheet" href="css/admin-styles.css">
+</head>
+<body>
+	<div class="admin-panel">
+		<aside class="sidebar">
+			<div class="sidebar-header"><h2> Instructor</h2></div>
+			<nav class="sidebar-menu">
+				<a href="#" class="menu-item active" data-tab="courses"> Мои курсы</a>
+				<a href="#" class="menu-item" data-tab="lessons"> Уроки</a>
+				<a href="#" class="menu-item" data-tab="quizzes"> Тесты</a>
+				<a href="#" class="menu-item" data-tab="reviews"> Отзывы</a>
+				<a href="#" class="menu-item" data-tab="profile"> Профиль</a>
+			</nav>
+			<div class="sidebar-footer"><button id="instructor-logout-btn" class="btn-logout">Выход</button></div>
+		</aside>
+
+		<main class="content">
+			<header class="top-bar">
+				<h1 id="page-title">Мои курсы</h1>
+				<div class="user-info"><span id="instructor-name"></span></div>
+			</header>
+
+			<section id="courses-section" class="tab-content active">
+				<div class="section-header"><h2>Мои курсы</h2></div>
+				<div class="table-container">
+					<table>
+						<thead><tr><th>ID</th><th>Название</th><th>Часов</th><th>Цена</th><th>Действия</th></tr></thead>
+						<tbody id="instr-courses-tbody"><tr><td colspan="5" class="loading">Загрузка...</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="lessons-section" class="tab-content">
+				<div class="section-header">
+					<h2>Уроки</h2>
+					<button id="instr-add-lesson-btn" class="btn btn-primary">+ Добавить урок</button>
+				</div>
+
+				<div id="instr-lesson-form" class="form-container hidden">
+					<h3>Добавить / Редактировать урок</h3>
+					<form id="instr-lesson-form-el">
+						<input type="hidden" id="instr-lesson-id">
+						<div class="form-group">
+							<label>Курс *</label>
+							<select id="instr-lesson-course" required></select>
+						</div>
+						<div class="form-group">
+							<label>Название *</label>
+							<input id="instr-lesson-title" required maxlength="200">
+						</div>
+						<div class="form-group">
+							<label>Номер *</label>
+							<input id="instr-lesson-number" type="number" required>
+						</div>
+						<div class="form-actions">
+							<button type="submit" class="btn btn-success">Сохранить</button>
+							<button type="button" class="btn btn-secondary" onclick="hideInstrLessonForm()">Отмена</button>
+						</div>
+					</form>
+				</div>
+
+				<div class="table-container">
+					<table>
+						<thead><tr><th>ID</th><th>Название</th><th>Номер</th><th>Видео</th><th>Действия</th></tr></thead>
+						<tbody id="instr-lessons-tbody"><tr><td colspan="5" class="loading">Нет уроков</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="quizzes-section" class="tab-content">
+				<div class="section-header">
+					<h2>Тесты</h2>
+					<button id="instr-add-quiz-btn" class="btn btn-primary">+ Добавить тест</button>
+				</div>
+
+				<div id="instr-quiz-form-container" class="form-container hidden">
+					<h3 id="instr-quiz-form-title">Создать тест</h3>
+					<form id="instr-quiz-form">
+						<input type="hidden" id="instr-quiz-id">
+						<div class="form-group">
+							<label>Название теста *</label>
+							<input type="text" id="instr-quiz-title" required maxlength="200">
+						</div>
+						<div class="form-group">
+							<label>Урок *</label>
+							<select id="instr-quiz-lesson" required></select>
+						</div>
+						<div class="form-group">
+							<label>Максимальный балл *</label>
+							<input type="number" id="instr-quiz-maxscore" value="10" required min="1">
+						</div>
+
+						<hr/>
+
+						<!-- Dynamic questions editor -->
+						<div id="instr-quiz-questions-editor" class="quiz-questions-editor"></div>
+
+						<div style="margin-top:8px;">
+							<button type="button" id="instr-add-question-btn" class="btn btn-secondary">+ Добавить вопрос</button>
+						</div>
+
+						<div class="form-actions" style="margin-top:12px;">
+							<button type="submit" class="btn btn-success">Сохранить тест</button>
+							<button type="button" id="instr-quiz-cancel" class="btn btn-secondary">Отмена</button>
+						</div>
+					</form>
+				</div>
+
+				<div class="table-container">
+					<table>
+						<thead><tr><th>ID</th><th>Название</th><th>Урок</th><th>Макс. балл</th><th>Действия</th></tr></thead>
+						<tbody id="instr-quizzes-tbody"><tr><td colspan="5" class="loading">Нет тестов</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+
+			<section id="reviews-section" class="tab-content">
+				<div class="section-header"><h2>Отзывы по моим курсам</h2></div>
+				<div class="table-container">
+					<table>
+						<thead><tr><th>ID</th><th>Пользователь</th><th>Курс</th><th>Текст</th><th>Рейтинг</th></tr></thead>
+						<tbody id="instr-reviews-tbody"><tr><td colspan="5" class="loading">Нет отзывов</td></tr></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- PROFILE -->
+			<section id="profile-section" class="tab-content">
+				<div class="profile-card">
+					<h2>Профиль</h2>
+					<div class="profile-info" id="instr-profile-info"></div>
+					<div style="margin-top:12px;">
+						<button class="btn btn-secondary" onclick="openInstrChangePasswordModal()">Сменить пароль</button>
+					</div>
+				</div>
+			</section>
+			
+		</main>
+	</div>
+
+	<script src="js/instructor-dashboard.js"></script>
+</body>
+</html>

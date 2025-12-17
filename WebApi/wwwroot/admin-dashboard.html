@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - Learning Platform</title>
+    <link rel="stylesheet" href="css/admin-styles.css">
+</head>
+<body>
+    <div class="admin-panel">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2> Admin</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="users"> Пользователи</a>
+                <a href="#" class="menu-item" data-tab="courses"> Курсы</a>
+                <a href="#" class="menu-item" data-tab="categories"> Категории</a>
+                <a href="#" class="menu-item" data-tab="lessons"> Уроки</a>
+                <a href="#" class="menu-item" data-tab="quizzes"> Тесты</a>
+                <a href="#" class="menu-item" data-tab="orders"> Заказы</a>
+                <a href="#" class="menu-item" data-tab="reviews"> Отзывы</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="admin-logout-btn" class="btn-logout">Выход</button>
+            </div>
+        </aside>
+        
+        <main class="content">
+            <header class="top-bar">
+                <h1 id="page-title">Управление пользователями</h1>
+                <div class="user-info">
+                    <span id="admin-name"></span>
+                </div>
+            </header>
+            
+            <!-- ПОЛЬЗОВАТЕЛИ -->
+            <section id="users-section" class="tab-content active">
+                <div class="section-header">
+                    <h2>Управление пользователями</h2>
+                    <button class="btn btn-primary" id="add-user-btn">+ Добавить</button>
+                </div>
+                <div id="user-form-container" class="form-container hidden">
+                    <h3 id="user-form-title">Добавить пользователя</h3>
+                    <form id="user-form">
+                        <input type="hidden" id="user-id">
+                        <div class="form-group">
+                            <label>Имя *</label>
+                            <input type="text" id="user-name" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="user-email" required maxlength="255">
+                        </div>
+                        <div class="form-group">
+                            <label>Пароль *</label>
+                            <input type="password" id="user-password" required>
+                        </div>
+
+                        <!-- NEW: роли -->
+                        <div class="form-group">
+                            <label><input type="checkbox" id="user-is-instructor"> Инструктор</label>
+                        </div>
+                        <div class="form-group">
+                            <label><input type="checkbox" id="user-is-admin"> Админ</label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Сохранить</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideUserForm()">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                                <th>Дата регистрации</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <tr><td colspan="6" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- КУРСЫ -->
+            <section id="courses-section" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление курсами</h2>
+                    <button class="btn btn-primary" id="add-course-btn">+ Добавить</button>
+                </div>
+                <div id="course-form-container" class="form-container hidden">
+                    <h3>Добавить курс</h3>
+                    <form id="course-form">
+                        <input type="hidden" id="course-id">
+                        <div class="form-group">
+                            <label>Название *</label>
+                            <input type="text" id="course-title" required maxlength="200">
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <textarea id="course-description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Часов обучения *</label>
+                            <input type="number" id="course-duration" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Инструктор *</label>
+                            <select id="course-instructor" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Цена *</label>
+                            <input type="number" id="course-price" required step="0.01">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Сохранить</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideCourseForm()">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Часов</th>
+                                <th>Цена</th>
+                                <th>Инструктор</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="courses-tbody">
+                            <tr><td colspan="6" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- КАТЕГОРИИ -->
+            <section id="categories-section" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление категориями</h2>
+                    <button class="btn btn-primary" id="add-category-btn">+ Добавить</button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-tbody">
+                            <tr><td colspan="3" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- УРОКИ (обновленный) -->
+            <section id="lessons-section" class="tab-content">
+                <div class="section-header">
+                    <div>
+                        <h2>Управление уроками</h2>
+                    </div>
+                    <button class="btn btn-primary" id="add-lesson-btn">+ Добавить урок</button>
+                </div>
+
+                <div id="lesson-form-container" class="form-container hidden">
+                    <h3>Добавить урок</h3>
+                    <form id="lesson-form">
+                        <input type="hidden" id="lesson-id">
+                        
+                        <div class="form-group">
+                            <label>Курс *</label>
+                            <select id="lesson-course" required></select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Название урока *</label>
+                            <input type="text" id="lesson-title" required maxlength="200">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Номер урока *</label>
+                            <input type="number" id="lesson-number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Содержание</label>
+                            <textarea id="lesson-content"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>URL видео (YouTube, например)</label>
+                            <input type="url" id="lesson-video" placeholder="https://youtube.com/watch?v=...">
+                            <small>Вставьте ссылку на видео материал</small>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Сохранить</button>
+                            <button type="button" class="btn btn-secondary" onclick="hideLessonForm()">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Курс</th>
+                                <th>Номер</th>
+                                <th>Видео</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lessons-tbody">
+                            <tr><td colspan="6" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+            <!-- ТЕСТЫ -->
+            <section id="quizzes-section" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление тестами</h2>
+                    <button class="btn btn-primary" id="add-quiz-btn">+ Добавить</button>
+                </div>
+
+                <div id="quiz-form-container" class="form-container hidden">
+                    <h3 id="quiz-form-title">Создать тест</h3>
+                    <form id="quiz-form">
+                        <input type="hidden" id="quiz-id">
+                        <div class="form-group">
+                            <label>Название теста *</label>
+                            <input type="text" id="quiz-title" required maxlength="200">
+                        </div>
+                        <div class="form-group">
+                            <label>Урок *</label>
+                            <select id="quiz-lesson" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Максимальный балл *</label>
+                            <input type="number" id="quiz-maxscore" value="10" required min="1">
+                        </div>
+
+                        <hr/>
+
+                        <div id="quiz-questions-editor" class="quiz-questions-editor"></div>
+
+                        <div style="margin-top:8px;">
+                            <button type="button" id="add-question-btn" class="btn btn-secondary">+ Добавить вопрос</button>
+                        </div>
+
+                        <div class="form-actions" style="margin-top:12px;">
+                            <button type="submit" class="btn btn-success">Сохранить тест</button>
+                            <button type="button" id="quiz-cancel" class="btn btn-secondary">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Урок</th>
+                                <th>Макс. баллов</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quizzes-tbody">
+                            <tr><td colspan="5" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ЗАКАЗЫ -->
+            <section id="orders-section" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление заказами</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Курсы</th>
+                                <th>Сумма</th> 
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <tr><td colspan="7" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+            <!-- ОТЗЫВЫ -->
+            <section id="reviews-section" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление отзывами</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Пользователь</th>
+                                <th>Курс</th>
+                                <th>Комментарий</th>
+                                <th>Рейтинг</th>
+                                <th>Дата</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviews-tbody">
+                            <tr><td colspan="6" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

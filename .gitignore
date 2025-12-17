@@ -1,0 +1,42 @@
+## Build artifacts
+bin/
+obj/
+/WebApi/bin/
+/WebApi/obj/
+/TinkoffPaymentGateway/bin/
+/TinkoffPaymentGateway/obj/
+
+## Visual Studio / Rider / VS Code
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.idea/
+.vscode/
+
+## Logs
+*.log
+
+## NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+!**/packages/repositories.config
+
+## OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+## JDK distribution (do not store in repo)
+/WebApi/openJdk-25/
+
+## HTTP request files (optional)
+*.http
+
+## Other workspace files
+*.code-workspace
+
+

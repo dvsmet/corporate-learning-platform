@@ -1,0 +1,47 @@
+<!-- <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Результат оплаты</title>
+    <link rel="stylesheet" href="css/user-styles.css" />
+</head>
+<body>
+    <div class="payment-result-container" style="display:flex;align-items:center;justify-content:center;height:100vh;">
+        <div class="profile-card" style="max-width:720px;text-align:center;">
+            <h1 id="result-title">Проверяем оплату...</h1>
+            <div id="result-content"><div class="loading">Пожалуйста, подождите...</div></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5233/api';
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentId = urlParams.get('PaymentId') || urlParams.get('paymentId') || urlParams.get('PaymentId');
+
+        if (!paymentId) {
+            document.getElementById('result-title').textContent = 'Ошибка';
+            document.getElementById('result-content').innerHTML = '<p>Не найден ID платежа в URL.</p>';
+        } else {
+            checkPayment(paymentId);
+        }
+
+        async function checkPayment(pid) {
+            try {
+                const resp = await fetch(`${API_BASE}/Payments/status/${encodeURIComponent(pid)}`);
+                const data = await resp.json();
+                if (data.status === 'CONFIRMED') {
+                    document.getElementById('result-title').textContent = 'Оплата прошла успешно';
+                    document.getElementById('result-content').innerHTML = `<p>Сумма: ${data.amount} ₽</p><a href="user-dashboard.html" class="btn btn-primary">Перейти в мои курсы</a>`;
+                } else {
+                    document.getElementById('result-title').textContent = 'Статус оплаты';
+                    document.getElementById('result-content').innerHTML = `<p>Статус: ${data.status}</p><a href="user-dashboard.html" class="btn btn-secondary">Вернуться</a>`;
+                }
+            } catch (err) {
+                document.getElementById('result-title').textContent = 'Ошибка';
+                document.getElementById('result-content').innerHTML = '<p>Не удалось проверить статус платежа.</p>';
+            }
+        }
+    </script>
+</body>
+</html> -->

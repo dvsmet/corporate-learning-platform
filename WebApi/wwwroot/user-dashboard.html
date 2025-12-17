@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои курсы - Learning Platform</title>
+    <link rel="stylesheet" href="css/user-styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2> Learning platform</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-view="courses"> Каталог курсов</a>
+                <a href="#" class="menu-item" data-view="my-courses"> Мои курсы</a>
+                <a href="#" class="menu-item" data-view="progress"> Мой прогресс</a>
+                <a href="#" class="menu-item" data-view="profile"> Профиль</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout">Выход</button>
+            </div>
+        </aside>
+        
+        <main class="content">
+            <header class="top-bar">
+                <h1 id="page-title">Каталог курсов</h1>
+                <div class="user-info">
+                    <span id="user-name"></span>
+                </div>
+            </header>
+            
+            <!-- Каталог курсов -->
+            <section id="courses-view" class="view active">
+                <div class="courses-grid" id="courses-grid">
+                    <p class="loading">Загрузка курсов...</p>
+                </div>
+            </section>
+            
+            <!-- Мои курсы -->
+            <section id="my-courses-view" class="view">
+                <div class="my-courses-container" id="my-courses-container">
+                    <p class="loading">Загрузка моих курсов...</p>
+                </div>
+            </section>
+
+            
+            <!-- Прогресс -->
+            <section id="progress-view" class="view">
+                <div class="progress-container" id="progress-container">
+                    <p class="loading">Загрузка...</p>
+                </div>
+            </section>
+            
+            <!-- Профиль -->
+            <section id="profile-view" class="view">
+                <div class="profile-card">
+                    <h2>Мой профиль</h2>
+                    <div class="profile-info" id="profile-info"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="js/user-dashboard.js"></script>
+</body>
+</html>
